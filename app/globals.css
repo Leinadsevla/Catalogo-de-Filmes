@@ -1,0 +1,1446 @@
+/* ===== CineLista — estilos globais (CSS puro) ===== */
+
+/* ---------- Variáveis ---------- */
+:root {
+  --fundo: #0b0a14;
+  --fundo-card: #15132a;
+  --fundo-card-2: #1c1937;
+  --borda: #2a2550;
+  --texto: #f2f0ff;
+  --texto-suave: #a9a3c9;
+  --roxo: #7c3aed;
+  --roxo-hover: #8b5cf6;
+  --roxo-claro: #a78bfa;
+  --verde: #22c55e;
+  --vermelho: #ef4444;
+  --raio: 14px;
+}
+
+/* ---------- Reset ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--texto);
+  background-color: var(--fundo);
+  overflow-x: hidden;
+}
+
+/* Duas "luzes" roxas desfocadas que flutuam no fundo da página */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: 0.45;
+  pointer-events: none;
+  animation: flutuar 18s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -160px;
+  left: -120px;
+  background: #7c3aed;
+}
+
+body::after {
+  bottom: -200px;
+  right: -140px;
+  background: #c026d3;
+  animation-delay: -9s;
+}
+
+@keyframes flutuar {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(120px, 80px) scale(1.15); }
+  100% { transform: translate(-60px, 160px) scale(0.95); }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.botao:hover {
+  transform: translateY(-1px);
+}
+
+.botao-primario {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+}
+
+.botao-primario:hover {
+  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+}
+
+/* faixa de luz que atravessa o botão de tempos em tempos */
+.botao-primario::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: reflexo 4s ease-in-out infinite;
+}
+
+@keyframes reflexo {
+  0%, 60% { left: -75%; }
+  100% { left: 130%; }
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--texto);
+  border-color: var(--borda);
+}
+
+.botao-secundario:hover {
+  border-color: var(--roxo-claro);
+}
+
+.botao-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-card-2);
+  color: var(--texto-suave);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.botao-icone:hover {
+  color: var(--roxo-claro);
+  border-color: var(--roxo-claro);
+}
+
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11, 10, 20, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+/* linha de baixo com cores que deslizam */
+.cabecalho-linha {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #7c3aed, #f0abfc, #818cf8, #7c3aed, transparent);
+  background-size: 200% 100%;
+  animation: linha-andando 5s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes linha-andando {
+  to { background-position: 200% 0; }
+}
+
+/* ----- Logo ----- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icone {
+  position: relative;
+  display: flex;
+}
+
+/* o rolo de filme gira devagar (e mais rápido no hover) */
+.logo-rolo {
+  position: relative;
+  animation: girar 10s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.8));
+}
+
+.logo:hover .logo-rolo {
+  animation-duration: 1.5s;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* anel de luz que se expande em volta do logo */
+.logo-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(167, 139, 250, 0.8);
+  animation: halo 2.4s ease-out infinite;
+}
+
+@keyframes halo {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+.logo-textos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.logo-nome {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 18px rgba(167, 139, 250, 0.35);
+}
+
+/* "Lista" com brilho correndo pelas letras */
+.logo-destaque {
+  background: linear-gradient(90deg, #a78bfa 0%, #a78bfa 40%, #ffffff 50%, #f0abfc 60%, #a78bfa 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: brilho-letras 3.5s ease-in-out infinite;
+}
+
+@keyframes brilho-letras {
+  from { background-position: 100% 0; }
+  to { background-position: -150% 0; }
+}
+
+/* fita de filme: furinhos que andam para o lado */
+.logo-fita {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+  background-color: rgba(124, 58, 237, 0.55);
+  background-image: repeating-linear-gradient(90deg, #0b0a14 0 4px, transparent 4px 9px);
+  background-size: 9px 2px;
+  background-repeat: repeat-x;
+  background-position: 0 2px;
+  animation: fita-andando 0.8s linear infinite;
+}
+
+@keyframes fita-andando {
+  to { background-position: 9px 2px; }
+}
+
+.cabecalho-texto {
+  flex: 1;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  animation: subir 0.8s ease 0.2s both;
+}
+
+/* ----- Lado direito: anel de progresso + botão ----- */
+.cabecalho-direita {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.anel-bloco {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: rgba(21, 19, 42, 0.7);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.anel-bloco:hover {
+  border-color: var(--roxo);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+}
+
+/* @property deixa o navegador ANIMAR uma variável CSS (de 0 até a %) */
+@property --anel {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.anel {
+  --anel: var(--porcentagem);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  /* conic-gradient desenha a "pizza": pintado até a %, o resto cinza */
+  background: conic-gradient(#a78bfa, #f0abfc calc(var(--anel) * 1%), var(--borda) 0);
+  animation: encher-anel 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+
+/* círculo do meio, que transforma a "pizza" em anel */
+.anel::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--fundo);
+}
+
+@keyframes encher-anel {
+  from { --anel: 0; }
+}
+
+.anel-numero {
+  position: relative;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.anel-rotulo {
+  color: var(--texto-suave);
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+/* ---------- Topo da página ---------- */
+.secao-topo {
+  margin: 12px 0 24px;
+}
+
+.secao-topo h1 {
+  font-size: 2rem;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+/* ---------- Estatísticas ---------- */
+.estatisticas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.estatistica {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: rgba(21, 19, 42, 0.8);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  animation: subir 0.6s ease both;
+  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.estatistica:hover {
+  transform: translateY(-3px);
+  border-color: var(--roxo);
+  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+}
+
+/* animação de entrada usada em vários elementos */
+@keyframes subir {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.estatistica strong {
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.estatistica span {
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.estatistica-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+
+.estatistica .estatistica-icone svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icone-roxo { background: rgba(124, 58, 237, 0.18); color: var(--roxo-claro); }
+.icone-azul { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+.icone-rosa { background: rgba(219, 39, 119, 0.18); color: #f9a8d4; }
+.icone-verde { background: rgba(34, 197, 94, 0.18); color: #86efac; }
+
+/* ---------- Grade de cards ---------- */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+  animation: subir 0.6s ease both;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--roxo);
+  box-shadow: 0 18px 40px rgba(124, 58, 237, 0.35);
+}
+
+/* Card ainda não assistido: borda roxa que "respira" */
+.card-pendente {
+  border-color: rgba(167, 139, 250, 0.45);
+  animation: subir 0.6s ease both, respirar 3s ease-in-out 0.8s infinite;
+}
+
+@keyframes respirar {
+  0%, 100% { box-shadow: 0 0 0 rgba(124, 58, 237, 0); }
+  50% { box-shadow: 0 0 22px rgba(124, 58, 237, 0.35); }
+}
+
+/* ----- Capa estilo pôster ----- */
+.card-capa {
+  position: relative;
+  height: 210px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+/* escurece a parte de baixo para o nome ficar legível */
+.card-capa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 6, 20, 0.85), transparent 60%);
+}
+
+/* ícone grande e apagado no fundo da capa */
+.capa-icone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%) rotate(-12deg);
+  opacity: 0.18;
+  transition: transform 0.5s, opacity 0.5s;
+}
+
+.capa-icone svg {
+  width: 120px;
+  height: 120px;
+  color: #fff;
+}
+
+.card:hover .capa-icone {
+  transform: translate(-50%, -60%) rotate(0deg) scale(1.12);
+  opacity: 0.28;
+}
+
+.capa-titulo {
+  position: relative;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+/* luz que atravessa a capa quando passa o mouse */
+.capa-brilho {
+  position: absolute;
+  top: 0;
+  left: -80%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.card:hover .capa-brilho {
+  left: 130%;
+}
+
+.card-ano {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ----- Selos de status ----- */
+.selo {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.selo svg {
+  width: 13px;
+  height: 13px;
+}
+
+.selo-assistido {
+  background: rgba(22, 101, 52, 0.75);
+  color: #bbf7d0;
+}
+
+.selo-pendente {
+  background: rgba(11, 10, 20, 0.7);
+  border: 1px solid rgba(196, 181, 253, 0.6);
+  color: #ddd6fe;
+}
+
+/* bolinha pulsando = "ainda falta assistir" */
+.ponto-pulsante {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c4b5fd;
+}
+
+.ponto-pulsante::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #c4b5fd;
+  animation: pulsar 1.6s ease-out infinite;
+}
+
+@keyframes pulsar {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* ----- Corpo do card ----- */
+.card-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 16px;
+  flex: 1;
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+}
+
+.tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tag-filme { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+.tag-serie { background: rgba(219, 39, 119, 0.18); color: #f9a8d4; }
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.card-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--borda);
+}
+
+/* ---------- Estado vazio ---------- */
+.vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--fundo-card);
+  border: 1px dashed var(--borda);
+  border-radius: var(--raio);
+}
+
+.vazio-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(124, 58, 237, 0.18);
+  color: var(--roxo-claro);
+  margin-bottom: 8px;
+  box-shadow: 0 0 40px rgba(124, 58, 237, 0.35);
+}
+
+.vazio-icone svg {
+  width: 40px;
+  height: 40px;
+}
+
+.vazio p {
+  color: var(--texto-suave);
+  margin-bottom: 10px;
+}
+
+/* ---------- Botões de ação dos cards ---------- */
+.card-acoes form {
+  margin-right: auto; /* empurra editar/excluir para a direita */
+}
+
+.botao-assistido {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-card-2);
+  color: var(--texto-suave);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.botao-assistido svg {
+  width: 16px;
+  height: 16px;
+}
+
+.botao-assistido:hover {
+  color: #86efac;
+  border-color: var(--verde);
+}
+
+.botao-assistido.ativo {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #86efac;
+}
+
+.botao-assistido.convite {
+  border-color: rgba(167, 139, 250, 0.5);
+  color: var(--roxo-claro);
+}
+
+.botao-assistido.convite:hover {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: var(--roxo-claro);
+  color: #fff;
+}
+
+.botao-icone-perigo:hover {
+  color: #fca5a5;
+  border-color: var(--vermelho);
+}
+
+.botao-perigo {
+  background: var(--vermelho);
+  color: #fff;
+}
+
+.botao-perigo:hover {
+  background: #f05252;
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: wait;
+  transform: none;
+}
+
+/* ---------- Hero (topo da página inicial) ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+  margin: 12px 0 28px;
+}
+
+.hero-simples {
+  grid-template-columns: 1fr;
+}
+
+.hero-texto {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  animation: subir 0.7s ease both;
+}
+
+.hero-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--roxo-claro);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.hero-etiqueta svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+/* texto com gradiente que fica "andando" */
+.texto-gradiente {
+  background: linear-gradient(90deg, #a78bfa, #f0abfc, #818cf8, #a78bfa);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradiente-andando 6s linear infinite;
+}
+
+@keyframes gradiente-andando {
+  to { background-position: 300% 0; }
+}
+
+/* ----- Barra de progresso ----- */
+.progresso {
+  margin-top: 10px;
+  padding: 16px;
+  background: rgba(21, 19, 42, 0.8);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+}
+
+.progresso-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+.progresso-topo strong {
+  color: var(--texto);
+}
+
+.progresso-numero {
+  font-size: 1.2rem;
+}
+
+.progresso-barra {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--fundo-card-2);
+  overflow: hidden;
+}
+
+/* a barra "enche" quando a página abre */
+.progresso-barra span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #c026d3, #22c55e);
+  box-shadow: 0 0 14px rgba(192, 38, 211, 0.6);
+  animation: encher 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+  transform-origin: left;
+}
+
+@keyframes encher {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ----- Card de destaque (sugestão) ----- */
+.destaque {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 250px;
+  padding: 26px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(124, 58, 237, 0.35);
+  animation: subir 0.7s ease 0.15s both;
+}
+
+.destaque::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 6, 20, 0.85), rgba(8, 6, 20, 0.1));
+}
+
+.destaque > * {
+  position: relative;
+}
+
+/* círculo de luz girando por trás (efeito "holofote") */
+.destaque-luz {
+  position: absolute !important;
+  top: -50%;
+  right: -30%;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent, rgba(255, 255, 255, 0.35), transparent 40%);
+  filter: blur(30px);
+  animation: girar 9s linear infinite;
+}
+
+.destaque-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.destaque-nome {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.destaque-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.destaque-nota {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.destaque-acoes {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.botao-branco {
+  background: #fff;
+  color: #1e1b4b;
+}
+
+.botao-branco:hover {
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.3);
+}
+
+.botao-vidro {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+.botao-vidro:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Letreiro (nomes rolando) ---------- */
+.letreiro {
+  overflow: hidden;
+  margin-bottom: 22px;
+  padding: 12px 0;
+  border-top: 1px solid var(--borda);
+  border-bottom: 1px solid var(--borda);
+  /* apaga as pontas para o texto "sumir" suavemente */
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.letreiro-faixa {
+  display: flex;
+  width: max-content;
+  gap: 28px;
+  animation: rolar 40s linear infinite;
+}
+
+.letreiro:hover .letreiro-faixa {
+  animation-play-state: paused;
+}
+
+.letreiro-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  color: var(--texto-suave);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.letreiro-item svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* anda metade da faixa (a lista está duplicada) e recomeça */
+@keyframes rolar {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Filtros e busca ---------- */
+.barra-filtros {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.filtros {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.filtro {
+  padding: 8px 18px;
+  border-radius: 8px;
+  color: var(--texto-suave);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s, color 0.2s;
+}
+
+.filtro:hover {
+  color: var(--texto);
+}
+
+.filtro.ativo {
+  background: var(--roxo);
+  color: #fff;
+}
+
+.busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 420px;
+  padding: 0 0 0 14px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  color: var(--texto-suave);
+}
+
+.busca input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--texto);
+  font: inherit;
+}
+
+.busca .botao {
+  border: none;
+  border-left: 1px solid var(--borda);
+  border-radius: 0 12px 12px 0;
+}
+
+/* ---------- Aviso (toast) ---------- */
+.toast {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--fundo-card-2);
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: toast-some 4.5s ease forwards;
+  pointer-events: none;
+}
+
+.toast-sucesso {
+  border: 1px solid rgba(34, 197, 94, 0.6);
+  color: #86efac;
+}
+
+.toast-erro {
+  border: 1px solid rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+}
+
+/* aparece, espera e some sozinho */
+@keyframes toast-some {
+  0% { opacity: 0; transform: translateY(-10px); }
+  8% { opacity: 1; transform: translateY(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- Janela de confirmação (modal) ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(5, 4, 12, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px 24px;
+  text-align: center;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.modal-alerta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--roxo);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.modal h2 {
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.modal p {
+  color: var(--texto-suave);
+}
+
+.modal .modal-nome {
+  margin: 16px 0 20px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--fundo-card-2);
+  color: var(--texto);
+  font-weight: 600;
+}
+
+.modal-acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ---------- Formulário ---------- */
+.container-estreito {
+  max-width: 680px;
+}
+
+.voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+.voltar:hover {
+  color: var(--roxo-claro);
+}
+
+.painel {
+  padding: 28px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label,
+.campo .rotulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-card-2);
+  color: var(--texto);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: var(--roxo);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+}
+
+.campo select option {
+  background: var(--fundo-card-2);
+}
+
+.campos-lado-a-lado {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.erro {
+  color: #fca5a5;
+  font-size: 0.85rem;
+}
+
+.alerta-erro {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+/* Botões de rádio Filme / Série em formato de "pílula" */
+.opcoes-tipo {
+  display: flex;
+  gap: 10px;
+}
+
+.opcao input {
+  display: none;
+}
+
+.opcao span {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 10px;
+  border: 1px solid var(--borda);
+  background: var(--fundo-card-2);
+  color: var(--texto-suave);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.opcao input:checked + span {
+  background: rgba(124, 58, 237, 0.2);
+  border-color: var(--roxo);
+  color: var(--texto);
+}
+
+/* Interruptor "Já assisti" (checkbox estilizado) */
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.interruptor input {
+  display: none;
+}
+
+.interruptor-trilho {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--borda);
+  transition: background 0.2s;
+}
+
+.interruptor-trilho::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.interruptor input:checked + .interruptor-trilho {
+  background: var(--roxo);
+}
+
+.interruptor input:checked + .interruptor-trilho::after {
+  transform: translateX(20px);
+}
+
+.formulario-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--borda);
+}
+
+.vazio-icone-erro {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2.4rem;
+  }
+
+  .cabecalho-texto {
+    display: none;
+  }
+
+  .cabecalho-conteudo {
+    justify-content: space-between;
+  }
+
+  .anel-rotulo {
+    display: none;
+  }
+
+  .anel-bloco {
+    padding: 4px;
+  }
+
+  .estatisticas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .busca {
+    flex-basis: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .secao-topo h1 {
+    font-size: 1.6rem;
+  }
+
+  .cabecalho .botao {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  /* no celular o botão mostra só o "+" */
+  .botao-texto {
+    display: none;
+  }
+
+  .cabecalho-direita {
+    gap: 10px;
+  }
+
+  .logo-nome {
+    font-size: 1.3rem;
+  }
+
+  .estatistica {
+    padding: 14px;
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+
+  .card-capa {
+    height: 170px;
+  }
+
+  .destaque {
+    padding: 20px;
+    min-height: 220px;
+  }
+
+  .destaque-nome {
+    font-size: 1.6rem;
+  }
+
+  .busca {
+    max-width: none;
+  }
+
+  .painel {
+    padding: 20px 16px;
+  }
+
+  .campos-lado-a-lado {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario-acoes .botao {
+    flex: 1;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    top: 76px;
+  }
+}
+
+/* Quem ativou "reduzir movimento" no sistema não vê as animações */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
