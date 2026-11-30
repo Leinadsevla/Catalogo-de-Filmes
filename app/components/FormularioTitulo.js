@@ -5,6 +5,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { GENEROS } from "@/lib/generos";
+import { PLATAFORMAS } from "@/lib/plataformas";
 
 const estadoInicial = { erros: {}, valores: null, chave: "inicial" };
 
@@ -67,6 +68,20 @@ export default function FormularioTitulo({ acao, tituloInicial, textoBotao }) {
           <input id="nota" name="nota" type="number" step="0.1" defaultValue={v.nota ?? ""} placeholder="Ex.: 8.8" />
           {erros.nota && <span className="erro">{erros.nota}</span>}
         </div>
+      </div>
+
+      {/* EXTRA: onde o título está disponível / onde foi assistido */}
+      <div className="campo">
+        <label htmlFor="plataforma">
+          Plataforma <span className="opcional">(opcional, onde assistir ou onde assistiu)</span>
+        </label>
+        <select id="plataforma" name="plataforma" defaultValue={v.plataforma ?? ""}>
+          <option value="">Não informar</option>
+          {PLATAFORMAS.map((plataforma) => (
+            <option key={plataforma.nome} value={plataforma.nome}>{plataforma.nome}</option>
+          ))}
+        </select>
+        {erros.plataforma && <span className="erro">{erros.plataforma}</span>}
       </div>
 
       <label className="interruptor">

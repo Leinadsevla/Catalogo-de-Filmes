@@ -1000,6 +1000,62 @@ a {
   to { transform: translateX(-50%); }
 }
 
+/* ---------- EXTRA: selo da plataforma ---------- */
+/* nota em cima e plataforma embaixo, sempre */
+.card-linha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.plataforma {
+  --cor: #3f3a5c;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cor);
+  background: var(--cor);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--cor) 45%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.plataforma svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* ainda não assistido: só o contorno, na cor da plataforma */
+.plataforma.contorno {
+  background: color-mix(in srgb, var(--cor) 15%, transparent);
+  box-shadow: none;
+}
+
+/* cada plataforma com a sua cor (--cor) */
+.plataforma-netflix { --cor: #e50914; }
+.plataforma-prime { --cor: #0a8fd1; }
+.plataforma-disney { --cor: #1a4bd6; }
+.plataforma-max { --cor: #5b2bff; }
+.plataforma-globoplay { --cor: #f2512b; }
+.plataforma-apple { --cor: #6b6b72; }
+.plataforma-paramount { --cor: #0064ff; }
+.plataforma-cinema { --cor: #d97706; }
+.plataforma-outro { --cor: #5b5578; }
+
+.destaque-plataforma {
+  align-self: flex-start;
+}
+
+.opcional {
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
 /* ---------- Filtros e busca ---------- */
 .barra-filtros {
   display: flex;

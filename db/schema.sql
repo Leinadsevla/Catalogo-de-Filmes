@@ -11,3 +11,5 @@ CREATE TABLE titulos (
   assistido BOOLEAN NOT NULL DEFAULT FALSE,
   criado_em TIMESTAMP NOT NULL DEFAULT NOW()
 );
+
+-- EXTRA opcional (plataforma onde foi assistido): veja db/extra-plataforma.sql

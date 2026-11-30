@@ -2,12 +2,15 @@ import Link from "next/link";
 import { alternarAssistido } from "@/app/actions";
 import BotaoExcluir from "./BotaoExcluir";
 import { gradienteDoTitulo } from "./gradientes";
-import { IconeFilme, IconeSerie, IconeEstrela, IconeEditar, IconeCheck, IconeOlho } from "./Icones";
+import { buscarPlataforma } from "@/lib/plataformas";
+import { IconeFilme, IconeSerie, IconeEstrela, IconeEditar, IconeCheck, IconeOlho, IconePlay } from "./Icones";
 
 // Recebe um título (uma linha da tabela) e monta o card.
 // "indice" é a posição na lista, usada para os cards aparecerem um depois do outro.
 export default function CardTitulo({ titulo, indice = 0 }) {
   const ehFilme = titulo.tipo === "filme";
+  // EXTRA: plataforma onde está/foi assistido (pode não existir)
+  const plataforma = buscarPlataforma(titulo.plataforma);
   const atraso = `${Math.min(indice, 12) * 60}ms`; // atraso da animação de entrada
 
   return (
@@ -41,10 +44,21 @@ export default function CardTitulo({ titulo, indice = 0 }) {
           <span>{titulo.genero}</span>
         </p>
 
-        <span className="nota">
-          <IconeEstrela />
-          {titulo.nota !== null ? `${Number(titulo.nota).toFixed(1)}/10` : "Sem nota"}
-        </span>
+        <div className="card-linha">
+          <span className="nota">
+            <IconeEstrela />
+            {titulo.nota !== null ? `${Number(titulo.nota).toFixed(1)}/10` : "Sem nota"}
+          </span>
+
+          {/* EXTRA: cheio = "Assistido na Netflix" | contorno = "Para assistir na Netflix" */}
+          {plataforma && (
+            <span
+              className={`plataforma plataforma-${plataforma.classe} ${titulo.assistido ? "" : "contorno"}`}
+            >
+              <IconePlay /> {titulo.assistido ? "Assistido" : "Para assistir"} {plataforma.texto}
+            </span>
+          )}
+        </div>
 
         <div className="card-acoes">
           {/* Marcar/desmarcar: formulário que chama a Server Action direto */}

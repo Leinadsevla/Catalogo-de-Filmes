@@ -2,6 +2,7 @@ import Link from "next/link";
 import { sql } from "@/lib/db";
 import CardTitulo from "./components/CardTitulo";
 import { gradienteDoTitulo } from "./components/gradientes";
+import { buscarPlataforma } from "@/lib/plataformas";
 import { alternarAssistido } from "./actions";
 import {
   IconeColecao,
@@ -76,6 +77,7 @@ export default async function Home({ searchParams }) {
     LIMIT 1
   `;
   const destaque = sugestoes[0];
+  const plataformaDestaque = destaque ? buscarPlataforma(destaque.plataforma) : null; // EXTRA
 
   const estatisticas = [
     { rotulo: "títulos", valor: contagem.total, icone: <IconeColecao />, cor: "roxo" },
@@ -142,6 +144,11 @@ export default async function Home({ searchParams }) {
                 </span>
               )}
             </p>
+            {plataformaDestaque && (
+              <span className={`plataforma plataforma-${plataformaDestaque.classe} destaque-plataforma`}>
+                <IconePlay /> Disponível {plataformaDestaque.texto}
+              </span>
+            )}
             <div className="destaque-acoes">
               <form action={alternarAssistido}>
                 <input type="hidden" name="id" value={destaque.id} />

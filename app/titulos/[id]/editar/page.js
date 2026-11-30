@@ -38,6 +38,7 @@ export default async function EditarTituloPage({ params }) {
     ano: titulo.ano,
     nota: titulo.nota,
     assistido: titulo.assistido,
+    plataforma: titulo.plataforma, // EXTRA
   };
 
   return (

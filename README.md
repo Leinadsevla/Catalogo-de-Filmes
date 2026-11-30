@@ -51,10 +51,13 @@ cinelista/
 │       └── [id]/editar/page.js  # /titulos/:id/editar (rota dinâmica)
 ├── lib/
 │   ├── db.js                    # conexão com o NeonDB
-│   └── generos.js               # lista fixa de gêneros
+│   ├── generos.js               # lista fixa de gêneros
+│   └── plataformas.js           # (EXTRA) lista de plataformas e cores
 ├── db/
-│   ├── schema.sql               # criação da tabela
-│   └── exemplos.sql             # (opcional) dados de exemplo
+│   ├── schema.sql               # criação da tabela (modelo da prova)
+│   ├── catalogo.sql             # (opcional) 16 títulos de exemplo
+│   ├── exemplos.sql             # (opcional) 4 títulos de exemplo
+│   └── extra-plataforma.sql     # (EXTRA opcional) coluna plataforma
 ├── .env.example
 └── README.md
 ```
@@ -84,7 +87,11 @@ npm install
 
 No painel do Neon, abra o **SQL Editor**, cole o conteúdo de [`db/schema.sql`](db/schema.sql) e clique em **Run**.
 
-> Opcional: rode também [`db/exemplos.sql`](db/exemplos.sql) para ter alguns títulos de teste.
+> Opcional: rode também [`db/catalogo.sql`](db/catalogo.sql) para ter 16 títulos de exemplo (ele apaga os títulos atuais antes).
+
+### Extra (opcional): plataforma
+
+Além do que a prova pede, o projeto mostra **onde cada título está disponível ou onde foi assistido** (Netflix, Max, Prime Video...). Para ativar, rode [`db/extra-plataforma.sql`](db/extra-plataforma.sql) no SQL Editor **depois** do `schema.sql` (e do `catalogo.sql`, se você usar os exemplos). Esse script adiciona a coluna `plataforma` com `ALTER TABLE`. O modelo original da prova continua intacto em `db/schema.sql`.
 
 ### 4. Variáveis de ambiente
 

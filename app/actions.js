@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { sql } from "@/lib/db";
 import { GENEROS } from "@/lib/generos";
+import { buscarPlataforma } from "@/lib/plataformas";
 
 // ---------- VALIDAÇÃO (feita no servidor) ----------
 function validarTitulo(formData) {
@@ -17,6 +18,7 @@ function validarTitulo(formData) {
     ano: String(formData.get("ano") ?? "").trim(),
     nota: String(formData.get("nota") ?? "").trim().replace(",", "."), // aceita 8,5
     assistido: formData.get("assistido") === "on", // checkbox marcado envia "on"
+    plataforma: String(formData.get("plataforma") ?? ""), // EXTRA (opcional)
   };
 
   const erros = {};
@@ -53,6 +55,11 @@ function validarTitulo(formData) {
     erros.nota = "A nota deve ser um número entre 0 e 10.";
   }
 
+  // EXTRA: plataforma é opcional, mas se vier precisa ser da lista
+  if (valores.plataforma !== "" && !buscarPlataforma(valores.plataforma)) {
+    erros.plataforma = "Escolha uma plataforma da lista.";
+  }
+
   // Dados já convertidos para os tipos do banco
   const dados = {
     nome: valores.nome,
@@ -61,6 +68,8 @@ function validarTitulo(formData) {
     ano: ano,
     nota: Math.round(nota * 10) / 10, // 1 casa decimal, igual ao NUMERIC(3,1)
     assistido: valores.assistido,
+    // EXTRA: se não escolher plataforma, salva NULL (vazio) no banco
+    plataforma: valores.plataforma !== "" ? valores.plataforma : null,
   };
 
   return { valores, erros, dados };
@@ -82,8 +91,8 @@ export async function criarTitulo(estadoAnterior, formData) {
 
   try {
     await sql`
-      INSERT INTO titulos (nome, tipo, genero, ano, nota, assistido)
-      VALUES (${dados.nome}, ${dados.tipo}, ${dados.genero}, ${dados.ano}, ${dados.nota}, ${dados.assistido})
+      INSERT INTO titulos (nome, tipo, genero, ano, nota, assistido, plataforma)
+      VALUES (${dados.nome}, ${dados.tipo}, ${dados.genero}, ${dados.ano}, ${dados.nota}, ${dados.assistido}, ${dados.plataforma})
     `;
   } catch (erro) {
     console.error("Erro ao cadastrar:", erro);
@@ -115,7 +124,8 @@ export async function editarTitulo(id, estadoAnterior, formData) {
           genero = ${dados.genero},
           ano = ${dados.ano},
           nota = ${dados.nota},
-          assistido = ${dados.assistido}
+          assistido = ${dados.assistido},
+          plataforma = ${dados.plataforma}
       WHERE id = ${id}
       RETURNING id
     `;
