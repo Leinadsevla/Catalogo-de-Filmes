@@ -1,7 +1,10 @@
 import Link from "next/link";
+import Form from "next/form";
 import { sql } from "@/lib/db";
 import CardTitulo from "./components/CardTitulo";
+import SelectFiltro from "./components/SelectFiltro";
 import { gradienteDoTitulo } from "./components/gradientes";
+import { GENEROS } from "@/lib/generos";
 import { buscarPlataforma } from "@/lib/plataformas";
 import { alternarAssistido } from "./actions";
 import {
@@ -27,30 +30,65 @@ const MENSAGENS = {
   erro: { texto: "Algo deu errado. Tente novamente.", tipo: "erro" },
 };
 
-const FILTROS = [
+const FILTROS_TIPO = [
   { valor: "todos", rotulo: "Todos" },
   { valor: "filme", rotulo: "Filmes" },
   { valor: "serie", rotulo: "Séries" },
 ];
+
+const FILTROS_STATUS = [
+  { valor: "todos", rotulo: "Tudo" },
+  { valor: "pendentes", rotulo: "Para assistir" },
+  { valor: "assistidos", rotulo: "Assistidos" },
+];
+
+const OPCOES_GENERO = [
+  { valor: "todos", rotulo: "Todos os gêneros" },
+  ...GENEROS.map((genero) => ({ valor: genero, rotulo: genero })),
+];
+
+const OPCOES_ORDEM = [
+  { valor: "recentes", rotulo: "Mais recentes" },
+  { valor: "nota", rotulo: "Maior nota" },
+  { valor: "ano", rotulo: "Ano de lançamento" },
+  { valor: "nome", rotulo: "Nome (A–Z)" },
+];
+
+// Só aceita valores que existem na lista; qualquer outra coisa vira a primeira opção
+function validarOpcao(valor, opcoes) {
+  return opcoes.some((opcao) => opcao.valor === valor) ? valor : opcoes[0].valor;
+}
 
 // Server Component: roda no servidor e consulta o NeonDB diretamente.
 // searchParams = parâmetros da URL, ex.: /?tipo=filme&busca=duna
 export default async function Home({ searchParams }) {
   const parametros = await searchParams;
 
-  // Só aceita "filme" ou "serie"; qualquer outra coisa vira "todos"
-  const tipo = parametros.tipo === "filme" || parametros.tipo === "serie" ? parametros.tipo : "todos";
+  const tipo = validarOpcao(parametros.tipo, FILTROS_TIPO);
+  const status = validarOpcao(parametros.status, FILTROS_STATUS);
+  const genero = validarOpcao(parametros.genero, OPCOES_GENERO);
+  const ordem = validarOpcao(parametros.ordem, OPCOES_ORDEM);
   const busca = typeof parametros.busca === "string" ? parametros.busca.trim() : "";
   const aviso = MENSAGENS[parametros.msg];
 
-  // 1) Lista filtrada.
-  //    - Se tipo for 'todos', a primeira condição é verdadeira e não filtra.
+  // 1) Lista filtrada e ordenada.
+  //    - Em cada filtro, se o valor for 'todos', a condição é verdadeira e não filtra.
   //    - ILIKE busca o nome sem diferenciar maiúsculas/minúsculas; '%%' (busca vazia) traz tudo.
+  //    - No ORDER BY, só o CASE da ordem escolhida tem valor; os outros ficam NULL e não
+  //      interferem. No empate (ou em "recentes"), vale a data de cadastro.
+  //    - COLLATE "pt-BR-x-icu" = ordem alfabética do português (o "Á" fica junto do "A").
   const titulos = await sql`
     SELECT * FROM titulos
     WHERE (${tipo}::text = 'todos' OR tipo = ${tipo})
+      AND (${status}::text = 'todos' OR assistido = (${status}::text = 'assistidos'))
+      AND (${genero}::text = 'todos' OR genero = ${genero})
       AND nome ILIKE ${"%" + busca + "%"}
-    ORDER BY criado_em DESC
+    ORDER BY
+      CASE WHEN ${ordem}::text = 'nota' THEN nota END DESC NULLS LAST,
+      CASE WHEN ${ordem}::text = 'ano' THEN ano END DESC NULLS LAST,
+      CASE WHEN ${ordem}::text = 'nome' THEN nome END COLLATE "pt-BR-x-icu" ASC,
+      criado_em DESC,
+      id ASC
   `;
 
   // 2) Estatísticas da coleção inteira, calculadas pelo PostgreSQL
@@ -86,11 +124,16 @@ export default async function Home({ searchParams }) {
     { rotulo: "assistidos", valor: contagem.assistidos, icone: <IconeCheck />, cor: "verde" },
   ];
 
-  // Monta o link de cada filtro mantendo a busca atual
-  function linkDoFiltro(valor) {
+  // Monta o link de um filtro mantendo os outros.
+  // Ex.: linkDoFiltro({ tipo: "filme" }) troca só o tipo.
+  function linkDoFiltro(mudanca) {
+    const filtros = { tipo, status, genero, ordem, busca, ...mudanca };
     const p = new URLSearchParams();
-    if (valor !== "todos") p.set("tipo", valor);
-    if (busca) p.set("busca", busca);
+    if (filtros.tipo !== "todos") p.set("tipo", filtros.tipo);
+    if (filtros.status !== "todos") p.set("status", filtros.status);
+    if (filtros.genero !== "todos") p.set("genero", filtros.genero);
+    if (filtros.ordem !== "recentes") p.set("ordem", filtros.ordem);
+    if (filtros.busca) p.set("busca", filtros.busca);
     const texto = p.toString();
     return texto ? `/?${texto}` : "/";
   }
@@ -203,10 +246,11 @@ export default async function Home({ searchParams }) {
 
           <div className="barra-filtros">
             <nav className="filtros" aria-label="Filtrar por tipo">
-              {FILTROS.map((filtro) => (
+              {FILTROS_TIPO.map((filtro) => (
                 <Link
                   key={filtro.valor}
-                  href={linkDoFiltro(filtro.valor)}
+                  href={linkDoFiltro({ tipo: filtro.valor })}
+                  scroll={false}
                   className={tipo === filtro.valor ? "filtro ativo" : "filtro"}
                 >
                   {filtro.rotulo}
@@ -214,20 +258,39 @@ export default async function Home({ searchParams }) {
               ))}
             </nav>
 
-            {/* Formulário GET: ao enviar, a URL vira /?busca=texto */}
-            <form className="busca" action="/" method="get">
+            <nav className="filtros" aria-label="Filtrar por status">
+              {FILTROS_STATUS.map((filtro) => (
+                <Link
+                  key={filtro.valor}
+                  href={linkDoFiltro({ status: filtro.valor })}
+                  scroll={false}
+                  className={status === filtro.valor ? "filtro ativo" : "filtro"}
+                >
+                  {filtro.rotulo}
+                </Link>
+              ))}
+            </nav>
+
+            {/* Form do Next: ao enviar, coloca os campos na URL (/?genero=Drama&busca=texto)
+                sem recarregar a página. A key recria os campos quando os filtros mudam. */}
+            <Form key={linkDoFiltro({})} className="form-filtros" action="/" scroll={false}>
               {tipo !== "todos" && <input type="hidden" name="tipo" value={tipo} />}
-              <IconeBusca />
-              <input type="search" name="busca" defaultValue={busca} placeholder="Buscar por nome..." />
-              <button type="submit" className="botao botao-secundario">Buscar</button>
-            </form>
+              {status !== "todos" && <input type="hidden" name="status" value={status} />}
+              <div className="busca">
+                <IconeBusca />
+                <input type="search" name="busca" defaultValue={busca} placeholder="Buscar por nome..." />
+                <button type="submit" className="botao botao-secundario">Buscar</button>
+              </div>
+              <SelectFiltro nome="genero" rotulo="Filtrar por gênero" valor={genero} opcoes={OPCOES_GENERO} />
+              <SelectFiltro nome="ordem" rotulo="Ordenar por" valor={ordem} opcoes={OPCOES_ORDEM} />
+            </Form>
           </div>
 
           {titulos.length === 0 ? (
             <section className="vazio">
               <h2>Nenhum título encontrado</h2>
               <p>Tente outro filtro ou outro nome.</p>
-              <Link href="/" className="botao botao-secundario">Limpar filtros</Link>
+              <Link href="/" scroll={false} className="botao botao-secundario">Limpar filtros</Link>
             </section>
           ) : (
             <section className="grade">

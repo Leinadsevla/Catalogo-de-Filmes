@@ -3,7 +3,7 @@ import { alternarAssistido } from "@/app/actions";
 import BotaoExcluir from "./BotaoExcluir";
 import { gradienteDoTitulo } from "./gradientes";
 import { buscarPlataforma } from "@/lib/plataformas";
-import { IconeFilme, IconeSerie, IconeEstrela, IconeEditar, IconeCheck, IconeOlho, IconePlay } from "./Icones";
+import { IconeFilme, IconeSerie, IconeEstrela, IconeEditar, IconeCheck, IconeOlho } from "./Icones";
 
 // Recebe um título (uma linha da tabela) e monta o card.
 // "indice" é a posição na lista, usada para os cards aparecerem um depois do outro.
@@ -21,47 +21,34 @@ export default function CardTitulo({ titulo, indice = 0 }) {
       {/* "Capa" no estilo pôster, feita só com CSS */}
       <div className="card-capa" style={{ background: gradienteDoTitulo(titulo.id) }}>
         <span className="capa-icone">{ehFilme ? <IconeFilme /> : <IconeSerie />}</span>
-        <span className="card-ano">{titulo.ano}</span>
 
-        {/* Selo de status: verde se assistido, dourado pulsando se ainda não */}
-        {titulo.assistido ? (
-          <span className="selo selo-assistido">
-            <IconeCheck /> Assistido
+        {/* Topo da capa: tipo à esquerda e nota à direita */}
+        <div className="capa-topo">
+          <span className={ehFilme ? "tag tag-filme" : "tag tag-serie"}>{ehFilme ? "Filme" : "Série"}</span>
+          <span className="nota">
+            <IconeEstrela />
+            {titulo.nota !== null ? Number(titulo.nota).toFixed(1) : "Sem nota"}
           </span>
-        ) : (
-          <span className="selo selo-pendente">
-            <span className="ponto-pulsante"></span> Ainda não assistido
-          </span>
-        )}
+        </div>
 
+        {/* Base da capa: nome, ano e gênero */}
         <h3 className="capa-titulo">{titulo.nome}</h3>
+        <p className="capa-info">
+          {titulo.ano} • {titulo.genero}
+        </p>
         <span className="capa-brilho"></span>
       </div>
 
       <div className="card-corpo">
-        <p className="card-info">
-          <span className={ehFilme ? "tag tag-filme" : "tag tag-serie"}>{ehFilme ? "Filme" : "Série"}</span>
-          <span>{titulo.genero}</span>
-        </p>
-
-        <div className="card-linha">
-          <span className="nota">
-            <IconeEstrela />
-            {titulo.nota !== null ? `${Number(titulo.nota).toFixed(1)}/10` : "Sem nota"}
-          </span>
-
-          {/* EXTRA: cheio = "Assistido na Netflix" | contorno = "Para assistir na Netflix" */}
-          {plataforma && (
-            <span
-              className={`plataforma plataforma-${plataforma.classe} ${titulo.assistido ? "" : "contorno"}`}
-            >
-              <IconePlay /> {titulo.assistido ? "Assistido" : "Para assistir"} {plataforma.texto}
-            </span>
-          )}
-        </div>
+        {/* EXTRA: onde o título está ou foi assistido */}
+        {plataforma ? (
+          <span className={`card-plataforma plataforma-${plataforma.classe}`}>{plataforma.nome}</span>
+        ) : (
+          <span className="card-plataforma">Plataforma não informada</span>
+        )}
 
         <div className="card-acoes">
-          {/* Marcar/desmarcar: formulário que chama a Server Action direto */}
+          {/* O botão também mostra o status: verde = assistido, dourado = falta assistir */}
           <form action={alternarAssistido}>
             <input type="hidden" name="id" value={titulo.id} />
             {titulo.assistido ? (

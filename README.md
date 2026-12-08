@@ -18,7 +18,9 @@ Com o CineLista o usuário monta a própria coleção de filmes e séries. Na ap
 - editar um título existente;
 - excluir um título, com janela de confirmação;
 - marcar e desmarcar um título como assistido;
-- filtrar por tipo (Todos, Filmes, Séries) e buscar por nome.
+- filtrar por tipo (Filmes, Séries), por status (Para assistir, Assistidos) e por gênero;
+- ordenar por mais recentes, maior nota, ano de lançamento ou nome;
+- buscar por nome.
 
 Os dados ficam salvos em um banco **PostgreSQL real no NeonDB**.
 
@@ -44,6 +46,7 @@ cinelista/
 │   ├── components/
 │   │   ├── CardTitulo.js        # card de cada título
 │   │   ├── FormularioTitulo.js  # formulário de cadastro/edição (Client Component)
+│   │   ├── SelectFiltro.js      # lista de gênero/ordenação (Client Component)
 │   │   ├── BotaoExcluir.js      # botão + janela de confirmação (Client Component)
 │   │   └── Icones.js            # ícones em SVG
 │   └── titulos/
@@ -135,7 +138,7 @@ Acesse **http://localhost:3000**.
 - **Leitura:** `app/page.js` e `app/titulos/[id]/editar/page.js` são **Server Components**. Eles rodam no servidor e consultam o banco direto com `` sql`SELECT ...` ``.
 - **Escrita:** os formulários chamam as **Server Actions** de `app/actions.js`, que executam `INSERT`, `UPDATE` e `DELETE`. Depois disso, `revalidatePath("/")` atualiza a lista.
 - **Validação:** feita no servidor (`validarTitulo` em `actions.js`). O nome e o gênero são obrigatórios, o ano precisa estar entre 1888 e o ano atual + 5, e a nota entre 0 e 10. Os erros aparecem embaixo de cada campo.
-- **Filtro e busca:** ficam na URL (`/?tipo=filme&busca=duna`) e são aplicados no `WHERE` do SQL.
+- **Filtros, busca e ordenação:** ficam na URL (`/?tipo=filme&status=pendentes&ordem=nota`). Os filtros e a busca são aplicados no `WHERE` do SQL, e a ordenação no `ORDER BY`.
 - **Segurança:** os valores entram no SQL como parâmetros (`${valor}`), o que evita SQL Injection.
 
 ## Links

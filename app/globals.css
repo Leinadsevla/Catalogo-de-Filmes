@@ -489,8 +489,8 @@ a {
 /* ----- Capa estilo pôster ----- */
 .card-capa {
   position: relative;
-  height: 210px;
-  padding: 14px;
+  height: 250px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -502,7 +502,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--fundo-rgb) / 0.85), transparent 60%);
+  background: linear-gradient(to top, rgb(var(--fundo-rgb) / 0.9), transparent 70%);
 }
 
 /* ícone grande e apagado no fundo da capa */
@@ -528,10 +528,33 @@ a {
 
 .capa-titulo {
   position: relative;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.2;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+
+  /* nome muito longo: mostra no máximo 3 linhas e termina com "..." */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.capa-info {
+  position: relative;
+  margin-top: 6px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+}
+
+/* tipo à esquerda e nota à direita */
+.capa-topo {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: auto; /* empurra o nome para a base da capa */
 }
 
 /* luz que atravessa a capa quando passa o mouse */
@@ -548,49 +571,6 @@ a {
 
 .card:hover .capa-brilho {
   left: 130%;
-}
-
-.card-ano {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-/* ----- Selos de status ----- */
-.selo {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  backdrop-filter: blur(4px);
-}
-
-.selo svg {
-  width: 13px;
-  height: 13px;
-}
-
-.selo-assistido {
-  background: rgba(22, 101, 52, 0.75);
-  color: #bbf7d0;
-}
-
-.selo-pendente {
-  background: rgb(var(--fundo-rgb) / 0.7);
-  border: 1px solid rgb(var(--destaque-claro-rgb) / 0.6);
-  color: var(--destaque-claro);
 }
 
 /* bolinha pulsando = "ainda falta assistir" */
@@ -620,43 +600,52 @@ a {
 .card-corpo {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 14px 16px 16px;
   flex: 1;
 }
 
-.card-info {
+.tag,
+.nota {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tag-filme { color: #93c5fd; }
+.tag-serie { color: #f9a8d4; }
+
+.nota {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+/* plataforma: bolinha com a cor (--cor) + nome */
+.card-plataforma {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--texto-suave);
   font-size: 0.85rem;
-}
-
-.tag {
-  padding: 2px 10px;
-  border-radius: 999px;
-  font-size: 0.75rem;
   font-weight: 600;
 }
 
-.tag-filme { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
-.tag-serie { background: rgba(219, 39, 119, 0.18); color: #f9a8d4; }
-
-.nota {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 700;
+.card-plataforma::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--cor, var(--borda));
 }
 
 .card-acoes {
   display: flex;
-  justify-content: flex-end;
   gap: 8px;
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid var(--borda);
 }
 
 /* ---------- Estado vazio ---------- */
@@ -697,12 +686,14 @@ a {
 
 /* ---------- Botões de ação dos cards ---------- */
 .card-acoes form {
-  margin-right: auto; /* empurra editar/excluir para a direita */
+  flex: 1; /* o botão de assistido ocupa o espaço que sobra */
 }
 
 .botao-assistido {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  width: 100%;
   gap: 6px;
   height: 38px;
   padding: 0 12px;
@@ -1023,14 +1014,6 @@ a {
 }
 
 /* ---------- EXTRA: selo da plataforma ---------- */
-/* nota em cima e plataforma embaixo, sempre */
-.card-linha {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-}
-
 .plataforma {
   --cor: #5c4a35;
   display: inline-flex;
@@ -1050,12 +1033,6 @@ a {
 .plataforma svg {
   width: 10px;
   height: 10px;
-}
-
-/* ainda não assistido: só o contorno, na cor da plataforma */
-.plataforma.contorno {
-  background: color-mix(in srgb, var(--cor) 15%, transparent);
-  box-shadow: none;
 }
 
 /* cada plataforma com a sua cor (--cor) */
@@ -1115,12 +1092,40 @@ a {
   color: var(--sobre-destaque);
 }
 
+/* segunda linha: busca + gênero + ordenação */
+.form-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.select-filtro {
+  padding: 12px 14px;
+  background: var(--fundo-card);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  color: var(--texto);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.select-filtro:hover,
+.select-filtro:focus-visible {
+  border-color: var(--destaque-claro);
+}
+
+.select-filtro option {
+  background: var(--fundo-card-2);
+}
+
 .busca {
   display: flex;
   align-items: center;
   gap: 8px;
   flex: 1;
-  max-width: 420px;
+  min-width: 0; /* deixa a busca encolher no celular */
   padding: 0 0 0 14px;
   background: var(--fundo-card);
   border: 1px solid var(--borda);
@@ -1443,7 +1448,11 @@ a {
 
   .busca {
     flex-basis: 100%;
-    max-width: none;
+  }
+
+  .select-filtro {
+    flex: 1;
+    min-width: 0;
   }
 }
 
@@ -1472,6 +1481,16 @@ a {
 
   .estatistica {
     padding: 14px;
+  }
+
+  .filtros {
+    width: 100%;
+  }
+
+  .filtro {
+    flex: 1;
+    padding: 8px 6px;
+    text-align: center;
   }
 
   .grade {
