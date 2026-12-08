@@ -69,6 +69,8 @@ export default async function Home({ searchParams }) {
   const genero = validarOpcao(parametros.genero, OPCOES_GENERO);
   const ordem = validarOpcao(parametros.ordem, OPCOES_ORDEM);
   const busca = typeof parametros.busca === "string" ? parametros.busca.trim() : "";
+  // No ILIKE, % e _ são curingas; a \ na frente faz o banco tratá-los como texto comum
+  const buscaEscapada = busca.replace(/[\\%_]/g, "\\$&");
   const aviso = MENSAGENS[parametros.msg];
 
   // 1) Lista filtrada e ordenada.
@@ -82,7 +84,7 @@ export default async function Home({ searchParams }) {
     WHERE (${tipo}::text = 'todos' OR tipo = ${tipo})
       AND (${status}::text = 'todos' OR assistido = (${status}::text = 'assistidos'))
       AND (${genero}::text = 'todos' OR genero = ${genero})
-      AND nome ILIKE ${"%" + busca + "%"}
+      AND nome ILIKE ${"%" + buscaEscapada + "%"}
     ORDER BY
       CASE WHEN ${ordem}::text = 'nota' THEN nota END DESC NULLS LAST,
       CASE WHEN ${ordem}::text = 'ano' THEN ano END DESC NULLS LAST,

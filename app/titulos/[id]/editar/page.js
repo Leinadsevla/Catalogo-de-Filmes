@@ -14,7 +14,8 @@ export default async function EditarTituloPage({ params }) {
   const idNumero = Number(id);
 
   // id inválido (ex.: /titulos/abc/editar) -> página 404
-  if (!Number.isInteger(idNumero) || idNumero <= 0) {
+  // 2147483647 = maior número que cabe no tipo INTEGER do PostgreSQL
+  if (!Number.isInteger(idNumero) || idNumero <= 0 || idNumero > 2147483647) {
     notFound();
   }
 
