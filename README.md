@@ -6,8 +6,8 @@ Mini catálogo de filmes e séries desenvolvido como **Prova Prática de Web III
 
 | Nome | Matrícula |
 |------|-----------|
-| Ruan Castilho | _________ |
-| _____________ | _________ |
+| Daniel Alves | _________ |
+| Raynna Basilio | _________ |
 
 ## Descrição
 
@@ -57,7 +57,7 @@ cinelista/
 │   ├── schema.sql               # criação da tabela (modelo da prova)
 │   ├── catalogo.sql             # (opcional) 16 títulos de exemplo
 │   ├── exemplos.sql             # (opcional) 4 títulos de exemplo
-│   └── extra-plataforma.sql     # (EXTRA opcional) coluna plataforma
+│   └── extra-plataforma.sql     # (EXTRA, obrigatório rodar) coluna plataforma
 ├── .env.example
 └── README.md
 ```
@@ -73,8 +73,8 @@ cinelista/
 ### 1. Clonar e instalar as dependências
 
 ```bash
-git clone https://github.com/USUARIO/web3-cinelista-nome1-nome2.git
-cd web3-cinelista-nome1-nome2
+git clone https://github.com/Leinadsevla/catalogo-filmes.git
+cd catalogo-filmes
 npm install
 ```
 
@@ -89,9 +89,9 @@ No painel do Neon, abra o **SQL Editor**, cole o conteúdo de [`db/schema.sql`](
 
 > Opcional: rode também [`db/catalogo.sql`](db/catalogo.sql) para ter 16 títulos de exemplo (ele apaga os títulos atuais antes).
 
-### Extra (opcional): plataforma
+**Obrigatório:** adicionar a coluna plataforma
 
-Além do que a prova pede, o projeto mostra **onde cada título está disponível ou onde foi assistido** (Netflix, Max, Prime Video...). Para ativar, rode [`db/extra-plataforma.sql`](db/extra-plataforma.sql) no SQL Editor **depois** do `schema.sql` (e do `catalogo.sql`, se você usar os exemplos). Esse script adiciona a coluna `plataforma` com `ALTER TABLE`. O modelo original da prova continua intacto em `db/schema.sql`.
+Além do que a prova pede, o projeto mostra **onde cada título está disponível ou onde foi assistido** (Netflix, Max, Prime Video...). Rode [`db/extra-plataforma.sql`](db/extra-plataforma.sql) no SQL Editor **depois** do `schema.sql` (e do `catalogo.sql`, se você usar os exemplos). Esse script adiciona a coluna `plataforma` com `ALTER TABLE`; sem ela, cadastrar e editar títulos dá erro. O modelo original da prova continua intacto em `db/schema.sql`.
 
 ### 4. Variáveis de ambiente
 
@@ -140,5 +140,5 @@ Acesse **http://localhost:3000**.
 
 ## Links
 
-- Repositório: https://github.com/USUARIO/web3-cinelista-nome1-nome2
+- Repositório: https://github.com/Leinadsevla/catalogo-filmes
 - Deploy: _(adicionar o link da Vercel, se houver)_

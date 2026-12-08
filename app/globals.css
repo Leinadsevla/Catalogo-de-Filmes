@@ -18,18 +18,18 @@
   --texto-suave: #c9b79f;
 
   /* cor principal (botões, bordas, brilhos) */
-  --destaque: #f59e0b;
-  --destaque-rgb: 245 158 11;
-  --destaque-hover: #fbbf24;
-  --destaque-escuro: #d97706;
-  --destaque-claro: #fcd34d;
-  --destaque-claro-rgb: 252 211 77;
-  --sobre-destaque: #1f1305; /* texto em cima da cor principal */
+  --destaque: #d4af37;
+  --destaque-rgb: 212 175 55;
+  --destaque-hover: #f4d03f;
+  --destaque-escuro: #b8860b;
+  --destaque-claro: #ffe066;
+  --destaque-claro-rgb: 255 224 102;
+  --sobre-destaque: #241a05; /* texto em cima da cor principal */
 
   /* cores que acompanham a principal nos gradientes */
-  --apoio: #c2410c;
-  --apoio-rgb: 194 65 12;
-  --apoio-claro: #fb923c;
+  --apoio: #f59e0b;
+  --apoio-rgb: 245 158 11;
+  --apoio-claro: #fbbf24;
 
   /* status */
   --verde: #22c55e;
