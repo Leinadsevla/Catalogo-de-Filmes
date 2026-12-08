@@ -76,8 +76,8 @@ cinelista/
 ### 1. Clonar e instalar as dependências
 
 ```bash
-git clone https://github.com/Leinadsevla/catalogo-filmes.git
-cd catalogo-filmes
+git clone https://github.com/Leinadsevla/Catalogo-de-Filmes.git
+cd Catalogo-de-Filmes
 npm install
 ```
 
@@ -143,5 +143,5 @@ Acesse **http://localhost:3000**.
 
 ## Links
 
-- Repositório: https://github.com/Leinadsevla/catalogo-filmes
+- Repositório: https://github.com/Leinadsevla/Catalogo-de-Filmes
 - Deploy: _(adicionar o link da Vercel, se houver)_
