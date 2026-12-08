@@ -4,10 +4,10 @@ Mini catálogo de filmes e séries desenvolvido como **Prova Prática de Web III
 
 ## Integrantes
 
-| Nome | Matrícula |
-|------|-----------|
-| Daniel Alves | _________ |
-| Raynna Basilio | _________ |
+| Nome |
+|------|
+| Daniel Alves |
+| Raynna Basilio |
 
 ## Descrição
 
