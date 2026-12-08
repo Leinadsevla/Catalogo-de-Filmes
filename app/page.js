@@ -80,7 +80,7 @@ export default async function Home({ searchParams }) {
   const plataformaDestaque = destaque ? buscarPlataforma(destaque.plataforma) : null; // EXTRA
 
   const estatisticas = [
-    { rotulo: "títulos", valor: contagem.total, icone: <IconeColecao />, cor: "roxo" },
+    { rotulo: "títulos", valor: contagem.total, icone: <IconeColecao />, cor: "destaque" },
     { rotulo: "filmes", valor: contagem.filmes, icone: <IconeFilme />, cor: "azul" },
     { rotulo: "séries", valor: contagem.series, icone: <IconeSerie />, cor: "rosa" },
     { rotulo: "assistidos", valor: contagem.assistidos, icone: <IconeCheck />, cor: "verde" },

@@ -1,18 +1,40 @@
 /* ===== CineLista — estilos globais (CSS puro) ===== */
 
 /* ---------- Variáveis ---------- */
+/* TEMA: para mudar as cores do site, altere só os valores deste bloco.
+   As variáveis "-rgb" são a mesma cor em números (R G B), usadas quando
+   precisamos de transparência. Ex.: rgb(var(--destaque-rgb) / 0.35) */
 :root {
-  --fundo: #0b0a14;
-  --fundo-card: #15132a;
-  --fundo-card-2: #1c1937;
-  --borda: #2a2550;
-  --texto: #f2f0ff;
-  --texto-suave: #a9a3c9;
-  --roxo: #7c3aed;
-  --roxo-hover: #8b5cf6;
-  --roxo-claro: #a78bfa;
+  /* fundos */
+  --fundo: #120d08;
+  --fundo-rgb: 18 13 8;
+  --fundo-card: #1f1710;
+  --fundo-card-rgb: 31 23 16;
+  --fundo-card-2: #2a1f15;
+  --borda: #46341f;
+
+  /* textos */
+  --texto: #fdf6ec;
+  --texto-suave: #c9b79f;
+
+  /* cor principal (botões, bordas, brilhos) */
+  --destaque: #f59e0b;
+  --destaque-rgb: 245 158 11;
+  --destaque-hover: #fbbf24;
+  --destaque-escuro: #d97706;
+  --destaque-claro: #fcd34d;
+  --destaque-claro-rgb: 252 211 77;
+  --sobre-destaque: #1f1305; /* texto em cima da cor principal */
+
+  /* cores que acompanham a principal nos gradientes */
+  --apoio: #c2410c;
+  --apoio-rgb: 194 65 12;
+  --apoio-claro: #fb923c;
+
+  /* status */
   --verde: #22c55e;
   --vermelho: #ef4444;
+
   --raio: 14px;
 }
 
@@ -30,7 +52,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Duas "luzes" roxas desfocadas que flutuam no fundo da página */
+/* Duas "luzes" coloridas desfocadas que flutuam no fundo da página */
 body::before,
 body::after {
   content: "";
@@ -48,13 +70,13 @@ body::after {
 body::before {
   top: -160px;
   left: -120px;
-  background: #7c3aed;
+  background: var(--destaque);
 }
 
 body::after {
   bottom: -200px;
   right: -140px;
-  background: #c026d3;
+  background: var(--apoio);
   animation-delay: -9s;
 }
 
@@ -99,13 +121,13 @@ a {
 .botao-primario {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+  background: linear-gradient(135deg, var(--destaque-hover), var(--destaque-escuro));
+  color: var(--sobre-destaque);
+  box-shadow: 0 6px 20px rgb(var(--destaque-rgb) / 0.35);
 }
 
 .botao-primario:hover {
-  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.6);
+  box-shadow: 0 8px 30px rgb(var(--destaque-rgb) / 0.6);
 }
 
 /* faixa de luz que atravessa o botão de tempos em tempos */
@@ -133,7 +155,7 @@ a {
 }
 
 .botao-secundario:hover {
-  border-color: var(--roxo-claro);
+  border-color: var(--destaque-claro);
 }
 
 .botao-icone {
@@ -151,8 +173,8 @@ a {
 }
 
 .botao-icone:hover {
-  color: var(--roxo-claro);
-  border-color: var(--roxo-claro);
+  color: var(--destaque-claro);
+  border-color: var(--destaque-claro);
 }
 
 /* ---------- Cabeçalho ---------- */
@@ -160,7 +182,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(11, 10, 20, 0.72);
+  background: rgb(var(--fundo-rgb) / 0.72);
   backdrop-filter: blur(12px);
 }
 
@@ -179,7 +201,7 @@ a {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #7c3aed, #f0abfc, #818cf8, #7c3aed, transparent);
+  background: linear-gradient(90deg, transparent, var(--destaque), var(--apoio-claro), var(--destaque-hover), var(--destaque), transparent);
   background-size: 200% 100%;
   animation: linha-andando 5s linear infinite;
   opacity: 0.8;
@@ -205,7 +227,7 @@ a {
 .logo-rolo {
   position: relative;
   animation: girar 10s linear infinite;
-  filter: drop-shadow(0 0 10px rgba(124, 58, 237, 0.8));
+  filter: drop-shadow(0 0 10px rgb(var(--destaque-rgb) / 0.8));
 }
 
 .logo:hover .logo-rolo {
@@ -221,7 +243,7 @@ a {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 2px solid rgba(167, 139, 250, 0.8);
+  border: 2px solid rgb(var(--destaque-claro-rgb) / 0.8);
   animation: halo 2.4s ease-out infinite;
 }
 
@@ -241,12 +263,12 @@ a {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  text-shadow: 0 0 18px rgba(167, 139, 250, 0.35);
+  text-shadow: 0 0 18px rgb(var(--destaque-claro-rgb) / 0.35);
 }
 
 /* "Lista" com brilho correndo pelas letras */
 .logo-destaque {
-  background: linear-gradient(90deg, #a78bfa 0%, #a78bfa 40%, #ffffff 50%, #f0abfc 60%, #a78bfa 100%);
+  background: linear-gradient(90deg, var(--destaque-claro) 0%, var(--destaque-claro) 40%, #ffffff 50%, var(--apoio-claro) 60%, var(--destaque-claro) 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -264,8 +286,8 @@ a {
   display: block;
   height: 6px;
   border-radius: 2px;
-  background-color: rgba(124, 58, 237, 0.55);
-  background-image: repeating-linear-gradient(90deg, #0b0a14 0 4px, transparent 4px 9px);
+  background-color: rgb(var(--destaque-rgb) / 0.55);
+  background-image: repeating-linear-gradient(90deg, var(--fundo) 0 4px, transparent 4px 9px);
   background-size: 9px 2px;
   background-repeat: repeat-x;
   background-position: 0 2px;
@@ -297,13 +319,13 @@ a {
   padding: 6px 14px 6px 6px;
   border-radius: 999px;
   border: 1px solid var(--borda);
-  background: rgba(21, 19, 42, 0.7);
+  background: rgb(var(--fundo-card-rgb) / 0.7);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .anel-bloco:hover {
-  border-color: var(--roxo);
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.35);
+  border-color: var(--destaque);
+  box-shadow: 0 0 20px rgb(var(--destaque-rgb) / 0.35);
 }
 
 /* @property deixa o navegador ANIMAR uma variável CSS (de 0 até a %) */
@@ -323,7 +345,7 @@ a {
   height: 44px;
   border-radius: 50%;
   /* conic-gradient desenha a "pizza": pintado até a %, o resto cinza */
-  background: conic-gradient(#a78bfa, #f0abfc calc(var(--anel) * 1%), var(--borda) 0);
+  background: conic-gradient(var(--destaque-claro), var(--apoio-claro) calc(var(--anel) * 1%), var(--borda) 0);
   animation: encher-anel 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
 }
 
@@ -379,7 +401,7 @@ a {
   align-items: center;
   gap: 14px;
   padding: 18px;
-  background: rgba(21, 19, 42, 0.8);
+  background: rgb(var(--fundo-card-rgb) / 0.8);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
   animation: subir 0.6s ease both;
@@ -388,8 +410,8 @@ a {
 
 .estatistica:hover {
   transform: translateY(-3px);
-  border-color: var(--roxo);
-  box-shadow: 0 10px 30px rgba(124, 58, 237, 0.25);
+  border-color: var(--destaque);
+  box-shadow: 0 10px 30px rgb(var(--destaque-rgb) / 0.25);
 }
 
 /* animação de entrada usada em vários elementos */
@@ -423,7 +445,7 @@ a {
   height: 24px;
 }
 
-.icone-roxo { background: rgba(124, 58, 237, 0.18); color: var(--roxo-claro); }
+.icone-destaque { background: rgb(var(--destaque-rgb) / 0.18); color: var(--destaque-claro); }
 .icone-azul { background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
 .icone-rosa { background: rgba(219, 39, 119, 0.18); color: #f9a8d4; }
 .icone-verde { background: rgba(34, 197, 94, 0.18); color: #86efac; }
@@ -449,19 +471,19 @@ a {
 
 .card:hover {
   transform: translateY(-6px);
-  border-color: var(--roxo);
-  box-shadow: 0 18px 40px rgba(124, 58, 237, 0.35);
+  border-color: var(--destaque);
+  box-shadow: 0 18px 40px rgb(var(--destaque-rgb) / 0.35);
 }
 
-/* Card ainda não assistido: borda roxa que "respira" */
+/* Card ainda não assistido: borda dourada que "respira" */
 .card-pendente {
-  border-color: rgba(167, 139, 250, 0.45);
+  border-color: rgb(var(--destaque-claro-rgb) / 0.45);
   animation: subir 0.6s ease both, respirar 3s ease-in-out 0.8s infinite;
 }
 
 @keyframes respirar {
-  0%, 100% { box-shadow: 0 0 0 rgba(124, 58, 237, 0); }
-  50% { box-shadow: 0 0 22px rgba(124, 58, 237, 0.35); }
+  0%, 100% { box-shadow: 0 0 0 rgb(var(--destaque-rgb) / 0); }
+  50% { box-shadow: 0 0 22px rgb(var(--destaque-rgb) / 0.35); }
 }
 
 /* ----- Capa estilo pôster ----- */
@@ -480,7 +502,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 6, 20, 0.85), transparent 60%);
+  background: linear-gradient(to top, rgb(var(--fundo-rgb) / 0.85), transparent 60%);
 }
 
 /* ícone grande e apagado no fundo da capa */
@@ -566,9 +588,9 @@ a {
 }
 
 .selo-pendente {
-  background: rgba(11, 10, 20, 0.7);
-  border: 1px solid rgba(196, 181, 253, 0.6);
-  color: #ddd6fe;
+  background: rgb(var(--fundo-rgb) / 0.7);
+  border: 1px solid rgb(var(--destaque-claro-rgb) / 0.6);
+  color: var(--destaque-claro);
 }
 
 /* bolinha pulsando = "ainda falta assistir" */
@@ -577,7 +599,7 @@ a {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #c4b5fd;
+  background: var(--destaque-claro);
 }
 
 .ponto-pulsante::after {
@@ -585,7 +607,7 @@ a {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #c4b5fd;
+  background: var(--destaque-claro);
   animation: pulsar 1.6s ease-out infinite;
 }
 
@@ -657,10 +679,10 @@ a {
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: rgba(124, 58, 237, 0.18);
-  color: var(--roxo-claro);
+  background: rgb(var(--destaque-rgb) / 0.18);
+  color: var(--destaque-claro);
   margin-bottom: 8px;
-  box-shadow: 0 0 40px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 0 40px rgb(var(--destaque-rgb) / 0.35);
 }
 
 .vazio-icone svg {
@@ -712,13 +734,13 @@ a {
 }
 
 .botao-assistido.convite {
-  border-color: rgba(167, 139, 250, 0.5);
-  color: var(--roxo-claro);
+  border-color: rgb(var(--destaque-claro-rgb) / 0.5);
+  color: var(--destaque-claro);
 }
 
 .botao-assistido.convite:hover {
-  background: rgba(124, 58, 237, 0.2);
-  border-color: var(--roxo-claro);
+  background: rgb(var(--destaque-rgb) / 0.2);
+  border-color: var(--destaque-claro);
   color: #fff;
 }
 
@@ -770,9 +792,9 @@ a {
   align-self: flex-start;
   padding: 6px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(167, 139, 250, 0.4);
-  background: rgba(124, 58, 237, 0.12);
-  color: var(--roxo-claro);
+  border: 1px solid rgb(var(--destaque-claro-rgb) / 0.4);
+  background: rgb(var(--destaque-rgb) / 0.12);
+  color: var(--destaque-claro);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -790,7 +812,7 @@ a {
 
 /* texto com gradiente que fica "andando" */
 .texto-gradiente {
-  background: linear-gradient(90deg, #a78bfa, #f0abfc, #818cf8, #a78bfa);
+  background: linear-gradient(90deg, var(--destaque-claro), var(--apoio-claro), var(--destaque-hover), var(--destaque-claro));
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -806,7 +828,7 @@ a {
 .progresso {
   margin-top: 10px;
   padding: 16px;
-  background: rgba(21, 19, 42, 0.8);
+  background: rgb(var(--fundo-card-rgb) / 0.8);
   border: 1px solid var(--borda);
   border-radius: var(--raio);
 }
@@ -840,8 +862,8 @@ a {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #7c3aed, #c026d3, #22c55e);
-  box-shadow: 0 0 14px rgba(192, 38, 211, 0.6);
+  background: linear-gradient(90deg, var(--destaque), var(--apoio), #22c55e);
+  box-shadow: 0 0 14px rgb(var(--apoio-rgb) / 0.6);
   animation: encher 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
   transform-origin: left;
 }
@@ -863,7 +885,7 @@ a {
   padding: 26px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 50px rgba(124, 58, 237, 0.35);
+  box-shadow: 0 20px 50px rgb(var(--destaque-rgb) / 0.35);
   animation: subir 0.7s ease 0.15s both;
 }
 
@@ -871,7 +893,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(8, 6, 20, 0.85), rgba(8, 6, 20, 0.1));
+  background: linear-gradient(to top, rgb(var(--fundo-rgb) / 0.85), rgb(var(--fundo-rgb) / 0.1));
 }
 
 .destaque > * {
@@ -937,7 +959,7 @@ a {
 
 .botao-branco {
   background: #fff;
-  color: #1e1b4b;
+  color: var(--sobre-destaque);
 }
 
 .botao-branco:hover {
@@ -1010,7 +1032,7 @@ a {
 }
 
 .plataforma {
-  --cor: #3f3a5c;
+  --cor: #5c4a35;
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -1045,7 +1067,7 @@ a {
 .plataforma-apple { --cor: #6b6b72; }
 .plataforma-paramount { --cor: #0064ff; }
 .plataforma-cinema { --cor: #d97706; }
-.plataforma-outro { --cor: #5b5578; }
+.plataforma-outro { --cor: #78634a; }
 
 .destaque-plataforma {
   align-self: flex-start;
@@ -1089,8 +1111,8 @@ a {
 }
 
 .filtro.ativo {
-  background: var(--roxo);
-  color: #fff;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
 }
 
 .busca {
@@ -1168,7 +1190,7 @@ a {
   align-items: center;
   justify-content: center;
   padding: 16px;
-  background: rgba(5, 4, 12, 0.75);
+  background: rgb(var(--fundo-rgb) / 0.75);
   backdrop-filter: blur(4px);
 }
 
@@ -1191,7 +1213,8 @@ a {
   height: 52px;
   margin-bottom: 14px;
   border-radius: 50%;
-  background: var(--roxo);
+  background: var(--destaque);
+  color: var(--sobre-destaque);
   font-size: 1.5rem;
   font-weight: 800;
 }
@@ -1235,7 +1258,7 @@ a {
 }
 
 .voltar:hover {
-  color: var(--roxo-claro);
+  color: var(--destaque-claro);
 }
 
 .painel {
@@ -1278,8 +1301,8 @@ a {
 
 .campo input:focus,
 .campo select:focus {
-  border-color: var(--roxo);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
+  border-color: var(--destaque);
+  box-shadow: 0 0 0 3px rgb(var(--destaque-rgb) / 0.25);
 }
 
 .campo select option {
@@ -1328,8 +1351,8 @@ a {
 }
 
 .opcao input:checked + span {
-  background: rgba(124, 58, 237, 0.2);
-  border-color: var(--roxo);
+  background: rgb(var(--destaque-rgb) / 0.2);
+  border-color: var(--destaque);
   color: var(--texto);
 }
 
@@ -1368,7 +1391,7 @@ a {
 }
 
 .interruptor input:checked + .interruptor-trilho {
-  background: var(--roxo);
+  background: var(--destaque);
 }
 
 .interruptor input:checked + .interruptor-trilho::after {

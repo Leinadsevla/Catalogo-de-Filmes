@@ -15,12 +15,12 @@ const base = {
 export function IconeLogo() {
   return (
     <svg className="logo-rolo" width="34" height="34" viewBox="0 0 24 24" fill="none">
-      <circle cx="12" cy="12" r="11" fill="#7c3aed" />
-      <circle cx="12" cy="6.5" r="2.2" fill="#0b0a14" />
-      <circle cx="12" cy="17.5" r="2.2" fill="#0b0a14" />
-      <circle cx="6.5" cy="12" r="2.2" fill="#0b0a14" />
-      <circle cx="17.5" cy="12" r="2.2" fill="#0b0a14" />
-      <circle cx="12" cy="12" r="1.2" fill="#0b0a14" />
+      <circle cx="12" cy="12" r="11" fill="var(--destaque)" />
+      <circle cx="12" cy="6.5" r="2.2" fill="var(--fundo)" />
+      <circle cx="12" cy="17.5" r="2.2" fill="var(--fundo)" />
+      <circle cx="6.5" cy="12" r="2.2" fill="var(--fundo)" />
+      <circle cx="17.5" cy="12" r="2.2" fill="var(--fundo)" />
+      <circle cx="12" cy="12" r="1.2" fill="var(--fundo)" />
     </svg>
   );
 }

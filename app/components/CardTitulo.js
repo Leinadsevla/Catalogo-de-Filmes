@@ -23,7 +23,7 @@ export default function CardTitulo({ titulo, indice = 0 }) {
         <span className="capa-icone">{ehFilme ? <IconeFilme /> : <IconeSerie />}</span>
         <span className="card-ano">{titulo.ano}</span>
 
-        {/* Selo de status: verde se assistido, roxo pulsando se ainda não */}
+        {/* Selo de status: verde se assistido, dourado pulsando se ainda não */}
         {titulo.assistido ? (
           <span className="selo selo-assistido">
             <IconeCheck /> Assistido
